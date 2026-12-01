@@ -6,42 +6,51 @@
     "model_version": "1.0.0",
     "decision_threshold": 0.415,
     "degraded_mode": false,
-    "uptime_seconds": 0.835
+    "uptime_seconds": 0.793
   },
   "online_single_predict": {
     "n_requests": 500,
-    "p50_ms": 6.459,
-    "p95_ms": 7.394,
-    "p99_ms": 8.666,
-    "mean_ms": 6.612,
-    "min_ms": 6.141,
-    "max_ms": 12.667,
-    "sequential_rps": 150.4
+    "p50_ms": 6.242,
+    "p95_ms": 6.593,
+    "p99_ms": 7.195,
+    "mean_ms": 6.264,
+    "min_ms": 5.922,
+    "max_ms": 7.715,
+    "sequential_rps": 158.9
+  },
+  "online_concurrent_load": {
+    "n_requests": 500,
+    "concurrency": 16,
+    "p50_ms": 120.057,
+    "p95_ms": 126.63,
+    "p99_ms": 139.474,
+    "mean_ms": 115.758,
+    "concurrent_rps": 137.9
   },
   "online_microbatch_100": {
     "batch_size": 100,
     "n_calls": 20,
-    "p50_ms": 9.315,
-    "p95_ms": 9.695,
-    "p99_ms": 10.346,
-    "effective_records_per_sec": 10693.2
+    "p50_ms": 9.742,
+    "p95_ms": 10.141,
+    "p99_ms": 11.277,
+    "effective_records_per_sec": 10176.4
   },
   "batch_cli_test_partition": {
-    "input_path": "/var/folders/6k/yc57w1zs03x2p51lk5w08_3w0000gn/T/tmplt6hpw2v/test_input.csv",
-    "output_path": "/var/folders/6k/yc57w1zs03x2p51lk5w08_3w0000gn/T/tmplt6hpw2v/test_predictions.csv",
+    "input_path": "/var/folders/6k/yc57w1zs03x2p51lk5w08_3w0000gn/T/tmpfqeylzhs/test_input.csv",
+    "output_path": "/var/folders/6k/yc57w1zs03x2p51lk5w08_3w0000gn/T/tmpfqeylzhs/test_predictions.csv",
     "records_processed": 42721,
     "flagged_fraud": 46,
     "flagged_rate_pct": 0.1077,
-    "elapsed_seconds": 0.1391,
-    "throughput_records_per_sec": 307230.1,
+    "elapsed_seconds": 0.1373,
+    "throughput_records_per_sec": 311220.4,
     "fallback_chunks": 0
   },
   "service_metrics_snapshot": {
-    "total_requests": 2520,
+    "total_requests": 3020,
     "fallback_requests": 0,
     "flagged_fraud_count": 0,
     "fallback_rate": 0.0,
     "degraded_mode": false,
-    "uptime_seconds": 4.497
+    "uptime_seconds": 7.908
   }
 }

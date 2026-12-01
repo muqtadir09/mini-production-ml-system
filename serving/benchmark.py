@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import httpx
@@ -113,7 +114,11 @@ def run_benchmarks(n_requests: int = 500, data_path: Path = DEFAULT_DATA_PATH) -
 
     try:
         _wait_for_health(base_url)
-        with httpx.Client(base_url=base_url, timeout=10.0) as client:
+        with httpx.Client(
+            base_url=base_url,
+            timeout=10.0,
+            limits=httpx.Limits(max_connections=32, max_keepalive_connections=32),
+        ) as client:
             health_payload = client.get("/health").json()
 
             # Warmup 20 requests
@@ -133,6 +138,25 @@ def run_benchmarks(n_requests: int = 500, data_path: Path = DEFAULT_DATA_PATH) -
                 resp.raise_for_status()
                 latencies_ms.append((time.perf_counter() - t0) * 1000.0)
             total_wall_sec = time.perf_counter() - t_wall_start
+
+            # Concurrent load benchmark (16 parallel clients, n_requests total HTTP calls)
+            concurrent_workers = 16
+            concurrent_payloads = []
+            for i in range(n_requests):
+                row = sample_rows.iloc[20 + (i % len(sample_rows[20:]))].to_dict()
+                row["transaction_id"] = f"CONC-{i:05d}"
+                concurrent_payloads.append(row)
+
+            def _send_one(payload: dict[str, object]) -> float:
+                t_req = time.perf_counter()
+                r = client.post("/predict", json=payload)
+                r.raise_for_status()
+                return (time.perf_counter() - t_req) * 1000.0
+
+            t_conc_start = time.perf_counter()
+            with ThreadPoolExecutor(max_workers=concurrent_workers) as pool:
+                concurrent_latencies_ms = list(pool.map(_send_one, concurrent_payloads))
+            conc_wall_sec = time.perf_counter() - t_conc_start
 
             # Micro-batch API benchmark (100 records/call x 20 calls)
             batch_latencies_ms: list[float] = []
@@ -164,6 +188,17 @@ def run_benchmarks(n_requests: int = 500, data_path: Path = DEFAULT_DATA_PATH) -
         "sequential_rps": round(float(n_requests / total_wall_sec), 1),
     }
 
+    conc_arr = np.asarray(concurrent_latencies_ms, dtype=np.float64)
+    concurrent_stats = {
+        "n_requests": n_requests,
+        "concurrency": concurrent_workers,
+        "p50_ms": round(float(np.percentile(conc_arr, 50)), 3),
+        "p95_ms": round(float(np.percentile(conc_arr, 95)), 3),
+        "p99_ms": round(float(np.percentile(conc_arr, 99)), 3),
+        "mean_ms": round(float(np.mean(conc_arr)), 3),
+        "concurrent_rps": round(float(n_requests / conc_wall_sec), 1),
+    }
+
     batch_lat_arr = np.asarray(batch_latencies_ms, dtype=np.float64)
     microbatch_stats = {
         "batch_size": 100,
@@ -188,6 +223,7 @@ def run_benchmarks(n_requests: int = 500, data_path: Path = DEFAULT_DATA_PATH) -
     results = {
         "health_snapshot": health_payload,
         "online_single_predict": online_stats,
+        "online_concurrent_load": concurrent_stats,
         "online_microbatch_100": microbatch_stats,
         "batch_cli_test_partition": batch_cli_stats,
         "service_metrics_snapshot": metrics_snapshot,
