@@ -1,0 +1,6 @@
+model,val_pr_auc,val_roc_auc,tuned_threshold,val_precision,val_recall,val_f1_fraud,val_f1_macro,val_recall_at_80p,val_cost_eur
+dummy_stratified,0.00131,0.4991,0.05,0.0,0.0,0.0,0.49922,0.0,7029.4
+logistic_regression_weighted,0.8469,0.98355,0.998,0.61039,0.83929,0.70677,0.85315,0.78571,1217.85
+random_forest_weighted,0.87207,0.97619,0.415,1.0,0.78571,0.88,0.93993,0.83929,1423.8
+xgboost_weighted,0.8538,0.98686,0.89,0.95652,0.78571,0.86275,0.93129,0.82143,1433.8
+lightgbm_weighted,0.83196,0.98658,0.915,0.97727,0.76786,0.86,0.92992,0.80357,1547.45

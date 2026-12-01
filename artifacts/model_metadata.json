@@ -1,0 +1,258 @@
+{
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-01T11:55:53.299721+00:00",
+  "champion_model": "random_forest_weighted",
+  "baseline_model": "logistic_regression_weighted",
+  "decision_threshold": 0.415,
+  "baseline_threshold": 0.998,
+  "feature_columns": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount",
+    "Amount_Log1p",
+    "Amount_Zero_Flag",
+    "Hour_Sin",
+    "Hour_Cos",
+    "V_L2_Norm"
+  ],
+  "scale_pos_weight": 518.1771,
+  "prior_fraud_rate": 0.001926,
+  "cost_assumptions": {
+    "fn_cost_eur": 118.65,
+    "fp_cost_eur": 5.0
+  },
+  "split_summary": {
+    "train": {
+      "rows": 199364,
+      "fraud_count": 384,
+      "legit_count": 198980,
+      "fraud_rate_pct": 0.1926,
+      "time_min_sec": 0.0,
+      "time_max_sec": 132928.0
+    },
+    "validation": {
+      "rows": 42722,
+      "fraud_count": 56,
+      "legit_count": 42666,
+      "fraud_rate_pct": 0.1311,
+      "time_min_sec": 132929.0,
+      "time_max_sec": 151328.0
+    },
+    "test": {
+      "rows": 42721,
+      "fraud_count": 52,
+      "legit_count": 42669,
+      "fraud_rate_pct": 0.1217,
+      "time_min_sec": 151329.0,
+      "time_max_sec": 172792.0
+    }
+  },
+  "validation_comparison": {
+    "dummy_stratified": {
+      "default_0.5": {
+        "pr_auc": 0.00131,
+        "roc_auc": 0.4991,
+        "precision_fraud": 0.0,
+        "recall_fraud": 0.0,
+        "f1_fraud": 0.0,
+        "f1_macro": 0.49922,
+        "recall_at_80_precision": 0.0,
+        "expected_cost_eur": 7029.4,
+        "tp": 0,
+        "fp": 77,
+        "fn": 56,
+        "tn": 42589
+      },
+      "threshold_tuning": {
+        "best_f1_threshold": 0.05,
+        "best_val_f1_fraud": 0.0,
+        "best_cost_threshold": 0.05,
+        "best_val_cost_eur": 7029.4
+      },
+      "tuned_val": {
+        "pr_auc": 0.00131,
+        "roc_auc": 0.4991,
+        "precision_fraud": 0.0,
+        "recall_fraud": 0.0,
+        "f1_fraud": 0.0,
+        "f1_macro": 0.49922,
+        "recall_at_80_precision": 0.0,
+        "expected_cost_eur": 7029.4,
+        "tp": 0,
+        "fp": 77,
+        "fn": 56,
+        "tn": 42589
+      }
+    },
+    "logistic_regression_weighted": {
+      "default_0.5": {
+        "pr_auc": 0.8469,
+        "roc_auc": 0.98355,
+        "precision_fraud": 0.02293,
+        "recall_fraud": 0.92857,
+        "f1_fraud": 0.04475,
+        "f1_macro": 0.50902,
+        "recall_at_80_precision": 0.78571,
+        "expected_cost_eur": 11554.6,
+        "tp": 52,
+        "fp": 2216,
+        "fn": 4,
+        "tn": 40450
+      },
+      "threshold_tuning": {
+        "best_f1_threshold": 0.998,
+        "best_val_f1_fraud": 0.70677,
+        "best_cost_threshold": 0.995,
+        "best_val_cost_eur": 1065.55
+      },
+      "tuned_val": {
+        "pr_auc": 0.8469,
+        "roc_auc": 0.98355,
+        "precision_fraud": 0.61039,
+        "recall_fraud": 0.83929,
+        "f1_fraud": 0.70677,
+        "f1_macro": 0.85315,
+        "recall_at_80_precision": 0.78571,
+        "expected_cost_eur": 1217.85,
+        "tp": 47,
+        "fp": 30,
+        "fn": 9,
+        "tn": 42636
+      }
+    },
+    "random_forest_weighted": {
+      "default_0.5": {
+        "pr_auc": 0.87207,
+        "roc_auc": 0.97619,
+        "precision_fraud": 1.0,
+        "recall_fraud": 0.75,
+        "f1_fraud": 0.85714,
+        "f1_macro": 0.92849,
+        "recall_at_80_precision": 0.83929,
+        "expected_cost_eur": 1661.1,
+        "tp": 42,
+        "fp": 0,
+        "fn": 14,
+        "tn": 42666
+      },
+      "threshold_tuning": {
+        "best_f1_threshold": 0.415,
+        "best_val_f1_fraud": 0.88,
+        "best_cost_threshold": 0.15,
+        "best_val_cost_eur": 946.9
+      },
+      "tuned_val": {
+        "pr_auc": 0.87207,
+        "roc_auc": 0.97619,
+        "precision_fraud": 1.0,
+        "recall_fraud": 0.78571,
+        "f1_fraud": 0.88,
+        "f1_macro": 0.93993,
+        "recall_at_80_precision": 0.83929,
+        "expected_cost_eur": 1423.8,
+        "tp": 44,
+        "fp": 0,
+        "fn": 12,
+        "tn": 42666
+      }
+    },
+    "xgboost_weighted": {
+      "default_0.5": {
+        "pr_auc": 0.8538,
+        "roc_auc": 0.98686,
+        "precision_fraud": 0.68116,
+        "recall_fraud": 0.83929,
+        "f1_fraud": 0.752,
+        "f1_macro": 0.87582,
+        "recall_at_80_precision": 0.82143,
+        "expected_cost_eur": 1177.85,
+        "tp": 47,
+        "fp": 22,
+        "fn": 9,
+        "tn": 42644
+      },
+      "threshold_tuning": {
+        "best_f1_threshold": 0.89,
+        "best_val_f1_fraud": 0.86275,
+        "best_cost_threshold": 0.31,
+        "best_val_cost_eur": 1090.55
+      },
+      "tuned_val": {
+        "pr_auc": 0.8538,
+        "roc_auc": 0.98686,
+        "precision_fraud": 0.95652,
+        "recall_fraud": 0.78571,
+        "f1_fraud": 0.86275,
+        "f1_macro": 0.93129,
+        "recall_at_80_precision": 0.82143,
+        "expected_cost_eur": 1433.8,
+        "tp": 44,
+        "fp": 2,
+        "fn": 12,
+        "tn": 42664
+      }
+    },
+    "lightgbm_weighted": {
+      "default_0.5": {
+        "pr_auc": 0.83196,
+        "roc_auc": 0.98658,
+        "precision_fraud": 0.69231,
+        "recall_fraud": 0.80357,
+        "f1_fraud": 0.7438,
+        "f1_macro": 0.87172,
+        "recall_at_80_precision": 0.80357,
+        "expected_cost_eur": 1405.15,
+        "tp": 45,
+        "fp": 20,
+        "fn": 11,
+        "tn": 42646
+      },
+      "threshold_tuning": {
+        "best_f1_threshold": 0.915,
+        "best_val_f1_fraud": 0.86,
+        "best_cost_threshold": 0.165,
+        "best_val_cost_eur": 1295.55
+      },
+      "tuned_val": {
+        "pr_auc": 0.83196,
+        "roc_auc": 0.98658,
+        "precision_fraud": 0.97727,
+        "recall_fraud": 0.76786,
+        "f1_fraud": 0.86,
+        "f1_macro": 0.92992,
+        "recall_at_80_precision": 0.80357,
+        "expected_cost_eur": 1547.45,
+        "tp": 43,
+        "fp": 1,
+        "fn": 13,
+        "tn": 42665
+      }
+    }
+  }
+}

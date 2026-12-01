@@ -1,0 +1,47 @@
+{
+  "health_snapshot": {
+    "status": "healthy",
+    "model_loaded": true,
+    "champion_model": "random_forest_weighted",
+    "model_version": "1.0.0",
+    "decision_threshold": 0.415,
+    "degraded_mode": false,
+    "uptime_seconds": 0.835
+  },
+  "online_single_predict": {
+    "n_requests": 500,
+    "p50_ms": 6.459,
+    "p95_ms": 7.394,
+    "p99_ms": 8.666,
+    "mean_ms": 6.612,
+    "min_ms": 6.141,
+    "max_ms": 12.667,
+    "sequential_rps": 150.4
+  },
+  "online_microbatch_100": {
+    "batch_size": 100,
+    "n_calls": 20,
+    "p50_ms": 9.315,
+    "p95_ms": 9.695,
+    "p99_ms": 10.346,
+    "effective_records_per_sec": 10693.2
+  },
+  "batch_cli_test_partition": {
+    "input_path": "/var/folders/6k/yc57w1zs03x2p51lk5w08_3w0000gn/T/tmplt6hpw2v/test_input.csv",
+    "output_path": "/var/folders/6k/yc57w1zs03x2p51lk5w08_3w0000gn/T/tmplt6hpw2v/test_predictions.csv",
+    "records_processed": 42721,
+    "flagged_fraud": 46,
+    "flagged_rate_pct": 0.1077,
+    "elapsed_seconds": 0.1391,
+    "throughput_records_per_sec": 307230.1,
+    "fallback_chunks": 0
+  },
+  "service_metrics_snapshot": {
+    "total_requests": 2520,
+    "fallback_requests": 0,
+    "flagged_fraud_count": 0,
+    "fallback_rate": 0.0,
+    "degraded_mode": false,
+    "uptime_seconds": 4.497
+  }
+}

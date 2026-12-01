@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+data/raw/*.csv
+data/processed/
+reports/output_*.csv
+reports/*.html
+*.log
+reports/sample_predictions.csv
